@@ -13,6 +13,7 @@ const localReviewFixtures = {
   hooks: {
     'astro:server:setup': ({ server }) => {
       if (process.env.MIRROR_FRONT_REVIEW_FIXTURES !== '1') return;
+      const networkMode = process.env.MIRROR_FRONT_REVIEW_NETWORK_MODE ?? '1';
       server.middlewares.use((request, response, next) => {
         const pathname = request.url?.split('?', 1)[0];
         if (pathname === '/mirrorz.json') {
@@ -25,7 +26,7 @@ const localReviewFixtures = {
           pathname === '/api/is_campus_network/'
         ) {
           response.setHeader('Content-Type', 'application/json');
-          response.end('1');
+          response.end(networkMode);
           return;
         }
         next();
